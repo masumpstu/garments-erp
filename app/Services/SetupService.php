@@ -36,6 +36,8 @@ class SetupService
             }
         };
 
+        \App\Models\TnaTemplate::withoutGlobalScopes()->firstOrCreate(['company_id' => $cid, 'name' => 'Standard knit/woven order (90 days)'], ['tasks' => \App\Services\MerchandisingService::defaultTemplateTasks()]);
+
         // Leave rules — defaults per Bangladesh Labour Act 2006 (all editable in Leave Types)
         $make(LeaveType::class, [
             ['code' => 'CL', 'name' => 'Casual Leave', 'name_bn' => 'নৈমিত্তিক ছুটি', 'days_per_year' => 10, 'is_paid' => true, 'max_per_application' => 3],

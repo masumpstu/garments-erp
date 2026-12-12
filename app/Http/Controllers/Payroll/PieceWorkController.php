@@ -23,7 +23,7 @@ class PieceWorkController extends Controller
             ->orderByDesc('date')->orderBy('employee_id');
         if ($r->input('export') === 'xlsx') {
             return Excel::download('piece-work.xlsx', ['Date', 'ID', 'Name', 'Line', 'Order', 'Operation', 'Qty', 'Rate', 'Amount'],
-                $q->get()->map(fn ($p) => [$p->date->toDateString(), $p->employee?->employee_code, $p->employee?->name, $p->employee?->line?->name, $p->order?->order_no, $p->operation?->name, $p->qty, $p->rate, $p->amount])->all());
+                $q->get()->map(fn ($p) => [$p->date->toDateString(), $p->employee?->employee_code, $p->employee?->name, $p->employee?->line?->name, $p->order?->po_no, $p->operation?->name, $p->qty, $p->rate, $p->amount])->all());
         }
         $sum = (clone $q)->reorder()->selectRaw('sum(qty) q, sum(amount) a')->first();
         $line = $r->input('line_id');

@@ -70,7 +70,15 @@ class CrudController extends Controller
         $spec = $this->spec($resource, 'create');
         $cls = $spec['model'];
 
-        return view('crud.form', ['spec' => $spec, 'row' => new $cls]);
+        $row = new $cls;
+        // prefill from the query string, e.g. ?order_id=5 (only declared, non-file fields)
+        foreach (request()->query() as $k => $v) {
+            if (is_string($v) && isset($spec['fields'][$k]) && ! in_array($spec['fields'][$k]['type'] ?? 'text', ['image', 'file', 'repeater'])) {
+                $row->$k = $v;
+            }
+        }
+
+        return view('crud.form', ['spec' => $spec, 'row' => $row]);
     }
 
     public function store(Request $r, string $resource)

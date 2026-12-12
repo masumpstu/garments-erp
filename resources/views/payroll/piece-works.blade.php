@@ -46,7 +46,7 @@
         <div class="table-wrap"><table class="tbl">
             <thead><tr><th>{{ __('Date') }}</th><th>{{ __('Name') }}</th><th>{{ __('Line') }}</th><th>{{ __('Order') }}</th><th>{{ __('Operation') }}</th><th class="text-right">{{ __('Qty') }}</th><th class="text-right">{{ __('Rate') }}</th><th class="text-right">{{ __('Amount') }}</th><th></th></tr></thead>
             <tbody>@forelse($rows as $p)
-                <tr><td>{{ fdate($p->date) }}</td><td>{{ $p->employee?->label }}</td><td>{{ $p->employee?->line?->name }}</td><td>{{ $p->order?->order_no }}</td><td>{{ $p->operation?->name }}</td><td class="text-right">{{ n($p->qty) }}</td><td class="text-right">{{ n($p->rate, 2) }}</td><td class="text-right">{{ money($p->amount) }}</td>
+                <tr><td>{{ fdate($p->date) }}</td><td>{{ $p->employee?->label }}</td><td>{{ $p->employee?->line?->name }}</td><td>{{ $p->order?->po_no }}</td><td>{{ $p->operation?->name }}</td><td class="text-right">{{ n($p->qty) }}</td><td class="text-right">{{ n($p->rate, 2) }}</td><td class="text-right">{{ money($p->amount) }}</td>
                     <td class="text-right">@if(can('payroll.delete'))<form method="post" action="{{ route('piece-works.destroy', $p) }}" onsubmit="return confirm('{{ __('Delete this record?') }}')">@csrf @method('delete')<button class="btn-light btn-sm text-red-600"><x-icon name="trash" class="w-3.5 h-3.5"/></button></form>@endif</td></tr>
             @empty<tr><td colspan="9" class="text-center text-muted py-8">{{ __('No records found.') }}</td></tr>@endforelse</tbody>
         </table></div><div class="p-3">{{ $rows->links() }}</div>

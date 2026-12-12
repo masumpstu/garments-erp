@@ -4,6 +4,8 @@ namespace App\Models;
 
 class RequisitionLine extends PlainModel
 {
+    public $timestamps = false;
+
     public function requisition()
     {
         return $this->belongsTo(Requisition::class);
