@@ -54,8 +54,8 @@
 ## cPanel-এ ইনস্টল (Terminal ছাড়া)
 
 ### ১. ফাইল আপলোড
-1. রিলিজ থেকে `garments-erp.zip` নামান।
-2. cPanel → **File Manager** খুলুন। একটি ফোল্ডারে (যেমন `/home/USER/garments-erp`) zip আপলোড করে **Extract** করুন।
+1. GitHub-এর **Releases** অংশ থেকে `garments-erp.zip` নামান। (রিপোজিটরির **Code → Download ZIP**-ও চলবে, কারণ `vendor/` ও `public/build` রিপোজিটরিতেই আছে; তখন zip-এর ভেতরে `garments-erp-main` নামে একটি ফোল্ডার থাকবে।)
+2. cPanel → **File Manager** খুলুন। একটি ফোল্ডার বানিয়ে (যেমন `/home/USER/garments-erp`) তার ভেতরে zip আপলোড করে **Extract** করুন। zip-টি প্রায় ৫৫ MB।
 
 ### ২. ডোমেইন সেট করা
 - **ভালো উপায়:** cPanel → **Domains** থেকে ডোমেইন বা সাবডোমেইনের Document Root দিন `garments-erp/public`।
@@ -150,7 +150,7 @@ php artisan serve
 php artisan test                     # ফিচার টেস্ট
 ```
 
-টেস্টে যা যাচাই করা হয়:
+টেস্টগুলো SQLite ও MySQL/MariaDB দুটোতেই চলে (MariaDB 10.11-এ যাচাই করা)। টেস্টে যা যাচাই করা হয়:
 - ওটি হিসাব: সীমাহীন, প্রকৃত সময়, পতাকা
 - পিস রেটের টপ-আপ
 - চূড়ান্ত নিষ্পত্তি
