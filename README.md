@@ -1,58 +1,171 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# গার্মেন্টস ইআরপি + এইচআর + পে-রোল
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+বাংলাদেশের তৈরি পোশাক (RMG) কারখানার জন্য একটি পূর্ণাঙ্গ ওয়েব-ভিত্তিক ইআরপি। একই সফটওয়্যারে মানবসম্পদ, হাজিরা, বেতন, মার্চেন্ডাইজিং, ক্রয় ও স্টোর, উৎপাদন, মান নিয়ন্ত্রণ, কমার্শিয়াল, হিসাব ও কমপ্লায়েন্স।
 
-## About Laravel
+- **প্রযুক্তি:** Laravel 13 (PHP 8.3+), MySQL/MariaDB, Blade + Alpine.js + Tailwind CSS, Chart.js, mPDF (Tiro Bangla ফন্টে বাংলা PDF)।
+- **ভাষা:** বাংলা ও ইংরেজি। উপরের বার থেকে এক ক্লিকে ভাষা বদলানো যায়। বাংলা সংখ্যা ও তারিখ দেখানো হয়।
+- **হোস্টিং:** cPanel শেয়ার্ড হোস্টিংয়ে Terminal ছাড়াই চলে। `vendor/` এবং `public/build` রিপোজিটরিতেই আছে, `/install` ওয়েব ইনস্টলার আছে, আর অ্যাডমিনের "সিস্টেম টুলস" পাতায় বোতাম দিয়ে মাইগ্রেশন, ক্যাশ ইত্যাদি চালানো যায়।
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## মডিউলসমূহ
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| মডিউল | যা আছে |
+|---|---|
+| সেটআপ | মাল্টি-কোম্পানি, ফ্যাক্টরি, ইউনিট, লাইন; থিম ও রং, ফন্ট ও ফন্ট সাইজ, ডার্ক মোড; রোল ও পারমিশন ম্যাট্রিক্স; ফ্যাক্টরি/ইউনিট সীমাবদ্ধতা; অডিট লগ ও লগইন ইতিহাস |
+| মানবসম্পদ | কর্মী তথ্যভাণ্ডার (১৮ বছরের কম বয়সী হলে নিয়োগ আটকে যায়), অর্গানোগ্রাম, নিয়োগ, আইডি কার্ড (বারকোড/QR), শোকজ/সতর্কতা/চিঠি, ছুটি, চাকরি ছাড়া ও চূড়ান্ত নিষ্পত্তি, কর্মীর নিজস্ব পোর্টাল |
+| হাজিরা | ডিভাইস CSV আমদানি ও API, শিফট ও রোস্টার, স্বয়ংক্রিয় দেরি/অনুপস্থিতি, প্রকৃত ঘড়ির সময় অনুযায়ী ওভারটাইম (কোনো সীমা দিয়ে কাটা হয় না), সীমা ছাড়ালে লাল পতাকা, ওটির পূর্ব-অনুমোদন, সংশোধন, রিপোর্ট |
+| বেতন | তারিখভিত্তিক মজুরি গ্রেড, ওটি = মূল বেতন ÷ ২০৮ × ২ × ঘণ্টা, ভাতা, পিস রেট (ন্যূনতম মজুরি পর্যন্ত টপ-আপ), কর্তন, ইনক্রিমেন্ট, উৎসব বোনাস; ধাপ: খসড়া → পর্যালোচনা → অনুমোদন → লক; বাংলা পে-স্লিপ, বেতন শিট, ব্যাংক/বিকাশ/নগদ/রকেট অ্যাডভাইস |
+| মার্চেন্ডাইজিং | বায়ার, ব্র্যান্ড, সিজন, এজেন্ট; স্টাইল/অর্ডার ও কালার-সাইজ ম্যাট্রিক্স; প্রি-কস্টিং, বিওএম; টিএনএ (গ্যান্ট চার্ট ও দেরির সতর্কতা); স্যাম্পল |
+| ক্রয় ও স্টোর | সাপ্লায়ার; রিকুইজিশন → পারচেজ অর্ডার → জিআরএন; ব্যাক-টু-ব্যাক এলসি; ফ্যাব্রিক/ট্রিমস/জেনারেল স্টোর, অর্ডারভিত্তিক স্টক; ইস্যু/ফেরত/স্থানান্তর, স্টক লেজার, কম স্টকের সতর্কতা |
+| উৎপাদন ও মান | কাটিং (লে, বারকোডসহ বান্ডেল কার্ড); মোবাইল থেকে ঘণ্টাভিত্তিক সেলাই আউটপুট, টার্গেট বনাম প্রকৃত, এফিসিয়েন্সি, SMV; ফিনিশিং/প্যাকিং/কার্টন; WIP ড্যাশবোর্ড; পিস রেট সরাসরি বেতনে যায়; ইনলাইন/এন্ডলাইন QC, DHU %, ত্রুটির ধরন, রিওয়ার্ক, ফাইনাল AQL |
+| কমার্শিয়াল | এক্সপোর্ট এলসি, পিআই, কমার্শিয়াল ইনভয়েস, প্যাকিং লিস্ট PDF, শিপমেন্ট সূচি, এক্স-ফ্যাক্টরি |
+| হিসাব | হিসাবের তালিকা, ভাউচার, বেতন ও ক্রয় থেকে স্বয়ংক্রিয় জার্নাল, লেজার, ট্রায়াল ব্যালান্স, অর্ডারভিত্তিক লাভ-ক্ষতি |
+| কমপ্লায়েন্স | বায়ার অডিটের জন্য এক ক্লিকে অডিট-প্যাক PDF; ফায়ার ড্রিল, প্রশিক্ষণ, লাইসেন্স/সার্টিফিকেটের মেয়াদ শেষের সতর্কতা |
+| সাধারণ | রোল অনুযায়ী ড্যাশবোর্ড (কার্ড ও চার্ট), এসএমএস গেটওয়ে, সার্চ ও ফিল্টার, Excel আমদানি/রপ্তানি, প্রতিদিনের ডাটাবেস ব্যাকআপ ও ডাউনলোড, পাসওয়ার্ড নীতি, CSRF সুরক্ষা |
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## ডেমো লগইন
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+ডেমো ডেটায় আছে: ১টি কোম্পানি, ২টি ইউনিট, ৫টি লাইন, ২০০ জন কর্মী, ৩টি অর্ডার।
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| ইউজারনেম | পাসওয়ার্ড | রোল |
+|---|---|---|
+| `admin` | `Admin@12345` | সুপার অ্যাডমিন (লোকাল `php artisan migrate:fresh --seed` করলে; `/install` দিয়ে বসালে পাসওয়ার্ড আপনি নিজে দেবেন) |
+| `companyadmin` | `Demo@12345` | কোম্পানি অ্যাডমিন |
+| `hrmanager` | `Demo@12345` | এইচআর ম্যানেজার |
+| `hrofficer` | `Demo@12345` | এইচআর অফিসার |
+| `payroll` | `Demo@12345` | পে-রোল অফিসার |
+| `accounts` | `Demo@12345` | হিসাব |
+| `merchandiser` | `Demo@12345` | মার্চেন্ডাইজার |
+| `store` | `Demo@12345` | স্টোর কিপার |
+| `production` | `Demo@12345` | প্রোডাকশন ম্যানেজার |
+| `supervisor` | `Demo@12345` | লাইন সুপারভাইজার |
+| `qc` | `Demo@12345` | কিউসি |
+| `worker` | `Demo@12345` | শ্রমিক (শুধু নিজের পোর্টাল `/my`) |
 
-## Agentic Development
+> **সতর্কতা:** আসল কাজে ব্যবহারের আগে ডেমো ইউজারদের পাসওয়ার্ড বদলান বা নিষ্ক্রিয় করুন। ভালো হয় আসল ডেটার জন্য ডেমো ছাড়া নতুন করে ইনস্টল করা।
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+ডেমোতে নভেম্বর ২০২৬-এর বেতন "পর্যালোচনা" অবস্থায় রাখা আছে, যাতে অনুমোদন ও লকের ধাপ নিজে চালিয়ে দেখা যায়। অনুমোদনের আগে শ্রমিক পোর্টালে পে-স্লিপ দেখাবে না।
 
-```bash
-composer require laravel/boost --dev
+---
 
-php artisan boost:install
+## cPanel-এ ইনস্টল (Terminal ছাড়া)
+
+### ১. ফাইল আপলোড
+1. রিলিজ থেকে `garments-erp.zip` নামান।
+2. cPanel → **File Manager** খুলুন। একটি ফোল্ডারে (যেমন `/home/USER/garments-erp`) zip আপলোড করে **Extract** করুন।
+
+### ২. ডোমেইন সেট করা
+- **ভালো উপায়:** cPanel → **Domains** থেকে ডোমেইন বা সাবডোমেইনের Document Root দিন `garments-erp/public`।
+- **বিকল্প:** যদি সব ফাইল `public_html`-এ রাখতে হয়, রুট ফোল্ডারের `.htaccess` ফাইলটি সব অনুরোধ `public/`-এ পাঠায় এবং `.env`, `vendor` ইত্যাদি গোপন ফোল্ডার আটকে রাখে। এই ফাইল মুছবেন না।
+
+### ৩. ডাটাবেস তৈরি
+cPanel → **MySQL® Databases**:
+1. একটি ডাটাবেস তৈরি করুন।
+2. একটি ইউজার তৈরি করুন।
+3. ইউজারকে ডাটাবেসে **ALL PRIVILEGES** দিন।
+
+নাম, ইউজার ও পাসওয়ার্ড লিখে রাখুন।
+
+### ৪. ওয়েব ইনস্টলার
+1. ব্রাউজারে `https://আপনার-ডোমেইন/install` খুলুন।
+2. প্রথম ধাপে সার্ভার যাচাই হয় (PHP 8.3+, প্রয়োজনীয় এক্সটেনশন, লেখার অনুমতি)। লাল কিছু থাকলে cPanel → **Select PHP Version** থেকে ঠিক করুন।
+3. ডাটাবেসের তথ্য দিন। ইনস্টলার নিজে `.env` লেখে ও অ্যাপ কী তৈরি করে।
+4. কোম্পানির নাম, অ্যাডমিনের নাম, ইমেইল ও পাসওয়ার্ড দিন। চাইলে "ডেমো ডেটা লোড করুন" টিক দিন।
+5. শেষ হলে লগইন পাতায় যাবে। অ্যাডমিনের ইউজারনেম `admin`।
+
+ইনস্টল শেষ হলে `/install` আপনাআপনি বন্ধ হয়ে যায় (`storage/app/installed` ফাইল দিয়ে)।
+
+### ৫. ক্রন জব (জরুরি)
+cPanel → **Cron Jobs** → প্রতি মিনিটে (Once Per Minute) এই কমান্ডটি যোগ করুন (`USER` ও পথ নিজের মতো বদলান):
+
+```
+* * * * * /usr/local/bin/php /home/USER/garments-erp/artisan schedule:run >> /dev/null 2>&1
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+এই একটি ক্রন থেকেই চলে:
+- ব্যাকগ্রাউন্ড কাজ (queue): এসএমএস, এক্সপোর্ট ইত্যাদি
+- প্রতি ঘণ্টায় হাজিরা প্রক্রিয়া
+- প্রতিদিন রাত ২টায় ডাটাবেস ব্যাকআপ
+- প্রতিদিন সকাল ৮টায় সতর্কতা: টিএনএ দেরি, কম স্টক, মেয়াদ শেষ হওয়া কাগজপত্র, ফায়ার ড্রিল
 
-## Contributing
+ক্রন চলছে কি না দেখতে **প্রশাসন → সিস্টেম টুলস ও ব্যাকআপ** পাতায় "শেষ ক্রন চলেছে" দেখুন।
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### ৬. সিস্টেম টুলস (Terminal-এর বদলে)
+**প্রশাসন → সিস্টেম টুলস ও ব্যাকআপ** পাতায় বোতাম আছে:
+- ডাটাবেস আপডেট (migrate)
+- সব ক্যাশ মুছুন
+- কনফিগ ও রুট ক্যাশ
+- কম্পাইল করা ভিউ মুছুন
+- স্টোরেজ লিংক তৈরি
+- অপেক্ষমাণ কাজ চালানো
+- ব্যর্থ কাজ আবার চালানো
+- নির্ধারিত কাজ এখনই চালানো
 
-## Code of Conduct
+এখান থেকেই ব্যাকআপ তৈরি ও ডাউনলোড করা যায়।
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+### ৭. নতুন সংস্করণে আপডেট
+1. নতুন zip-এর ফাইল আগের ফোল্ডারে বসান। `.env` ও `storage/` রাখুন, এগুলোর উপর লিখবেন না।
+2. সিস্টেম টুলস থেকে "ডাটাবেস আপডেট" ও "সব ক্যাশ মুছুন" চাপুন।
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## প্রথমবার সেটআপের পরামর্শ
 
-## License
+1. **মজুরি গ্রেড:** **পে-রোল → মজুরি গ্রেড** পাতায় ডিসেম্বর ২০২৬ থেকে মোট মজুরি বসানো আছে: গ্রেড-১ ২১,৫০০, গ্রেড-২ ২০,০০০, গ্রেড-৩ ১৯,২০০, গ্রেড-৪ ১৭,০০০ টাকা। মূল বেতন, বাড়িভাড়া, চিকিৎসা, যাতায়াত ও খাদ্য ভাতার ভাগ সরকারি গেজেট দেখে আপনি নিজে বসাবেন। সফটওয়্যার কোনো ভাগ অনুমান করে না। নতুন গেজেট এলে নতুন তারিখ দিয়ে নতুন সংস্করণ যোগ করুন, পুরনো মাসের হিসাব আগের মতোই থাকবে।
+2. **ওভারটাইম:** প্রকৃত পাঞ্চ সময় থেকে হিসাব হয়। দৈনিক বা সাপ্তাহিক সীমা পার হলে ঘণ্টা কাটা হয় না, শুধু লাল পতাকা দেখায়। পূর্ব-অনুমোদন না থাকলেও পতাকা দেখায়। সীমাগুলো **প্রশাসন → সেটিংস** থেকে বদলানো যায়।
+3. **ছুটির দিন ও শিফট:** হাজিরা চালুর আগে সাপ্তাহিক ছুটি, সরকারি ছুটি ও শিফট ঠিক করুন।
+4. **রোল ও পারমিশন:** **প্রশাসন → রোল ও অনুমতি** পাতায় প্রতিটি রোলের অনুমতি টিক দিয়ে বদলানো যায়। ইউজারকে নির্দিষ্ট ফ্যাক্টরি বা ইউনিটে সীমাবদ্ধ রাখা যায়।
+5. **চেহারা:** **প্রশাসন → চেহারা** থেকে রং, ফন্ট (Tiro Bangla, Hind Siliguri ইত্যাদি), ফন্ট সাইজ, লোগো ও লগইন পাতার ছবি বদলানো যায়।
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## হাজিরা ডিভাইস সংযোগ
+
+- **CSV/Excel:** **হাজিরা → ইমপোর্ট / ডিভাইস ডেটা** থেকে ডিভাইসের ফাইল তুলুন (কার্ড নম্বর, সময়)।
+- **API:** **হাজিরা → ডিভাইস** পাতায় ডিভাইস যোগ করলে একটি টোকেন পাবেন। ডিভাইস বা মিডলওয়্যার এই ঠিকানায় পাঠাবে:
+
+```
+POST https://আপনার-ডোমেইন/api/attendance/push
+Header: X-Device-Token: <টোকেন>
+Body (JSON): {"punches":[{"card_no":"900012","time":"2026-12-12 07:58:10","direction":"in"}]}
+```
+
+সাধারণ লেখাও চলে, প্রতি লাইনে একটি পাঞ্চ: `900012,2026-12-12 07:58:10`। এক অনুরোধে সর্বোচ্চ ৫০০০টি পাঞ্চ পাঠানো যায়।
+
+## এসএমএস
+
+**প্রশাসন → সেটিংস** পাতার "SMS গেটওয়ে" অংশে আপনার এসএমএস গেটওয়ের ঠিকানা, API কী ও প্রেরকের নাম দিন। বার্তা ব্যাকগ্রাউন্ডে ক্রনের মাধ্যমে যায়।
+
+---
+
+## ডেভেলপারদের জন্য (লোকাল)
+
+```
+cp .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed     # ডেমো ডেটাসহ
+npm install && npm run build         # CSS/JS বদলালে
+php artisan serve
+php artisan test                     # ফিচার টেস্ট
+```
+
+টেস্টে যা যাচাই করা হয়:
+- ওটি হিসাব: সীমাহীন, প্রকৃত সময়, পতাকা
+- পিস রেটের টপ-আপ
+- চূড়ান্ত নিষ্পত্তি
+- বেতনের ধাপ ও লক
+- পারমিশন
+- স্টক, উৎপাদন ও QC
+- হিসাবের জার্নাল
+- কমপ্লায়েন্স ও শ্রমিক পোর্টাল
+
+অনুবাদ `lang/bn.json` ফাইলে আছে। নতুন লেখা খুঁজতে `php tools/extract-strings.php` চালান।
+
+## যা যাচাই করে নেওয়া দরকার
+
+- মজুরির উপাদান-ভাগ (মূল বেতন ইত্যাদি) গেজেট অনুযায়ী অ্যাডমিনকে বসাতে হবে। ভাগ বসানোর আগে সফটওয়্যার সেটিংসের অস্থায়ী ভাগ (বাড়িভাড়া %, চিকিৎসা, যাতায়াত, খাদ্য) দিয়ে মূল বেতন বের করে এবং সেটিকে "যাচাই হয়নি" হিসেবে চিহ্নিত রাখে। ওটি মূল বেতন থেকে হিসাব হয়, তাই আসল বেতন চালানোর আগে ভাগ বসিয়ে নিন।
+- AQL টেবিল সরলীকৃত (সাধারণ পরিদর্শন লেভেল II)। বায়ারের নিজস্ব টেবিল থাকলে মিলিয়ে নিন।
+- মুদ্রা বিনিময় হারের ডিফল্ট (USD ১২২, EUR ১৩২) সেটিংস থেকে হালনাগাদ রাখুন।
+- অর্ডারভিত্তিক লাভ-ক্ষতিতে শ্রম খরচ আনুমানিক: মাসের শ্রমিক বেতনকে অর্ডারের উৎপাদিত মিনিটের (পিস × SMV) অনুপাতে ভাগ করা হয়।
+- এসএমএস গেটওয়ে আসল সংযোগে পরীক্ষা করা হয়নি।

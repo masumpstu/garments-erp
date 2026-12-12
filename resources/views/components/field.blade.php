@@ -25,13 +25,13 @@
                         if (t) { const f = [...$el.options].find(o => !o.hidden && o.value !== ''); if (f && $el.selectedOptions[0]?.hidden) $el.value = f.value; }
                     ">
                         @if($empty)<option value="">— {{ __('Select') }} —</option>@endif
-                        @foreach($options as $k => $o)<option value="{{ $k }}" @selected((string) $val === (string) $k)>{{ $o }}</option>@endforeach
+                        @foreach($options as $k => $o)<option value="{{ $k }}" @selected((string) $val === (string) $k)>{{ is_string($o) ? __($o) : $o }}</option>@endforeach
                     </select>
                 </div>
             @else
                 <select id="{{ $id }}" name="{{ $name }}{{ $multiple ? '[]' : '' }}" class="input" @required($required) @disabled($readonly) @if($multiple) multiple size="6" @endif>
                     @if($empty && ! $multiple)<option value="">— {{ __('Select') }} —</option>@endif
-                    @foreach($options as $k => $o)<option value="{{ $k }}" @selected($multiple ? in_array($k, (array) $val) : (string) $val === (string) $k)>{{ $o }}</option>@endforeach
+                    @foreach($options as $k => $o)<option value="{{ $k }}" @selected($multiple ? in_array($k, (array) $val) : (string) $val === (string) $k)>{{ is_string($o) ? __($o) : $o }}</option>@endforeach
                 </select>
             @endif
             @break

@@ -53,7 +53,7 @@
     <div class="flex-1 min-w-0 flex flex-col">
         {{-- topbar --}}
         <header class="no-print sticky top-0 z-20 h-16 bg-surface/90 backdrop-blur border-b border-line flex items-center gap-2 px-3 md:px-6">
-            <button class="lg:hidden btn-light btn-sm" @click="side=true" aria-label="Menu"><x-icon name="menu"/></button>
+            <button class="lg:hidden btn-light btn-sm" @click="side=true" aria-label="{{ __('Menu') }}"><x-icon name="menu"/></button>
             <div class="flex-1 min-w-0">
                 <div class="font-heading font-semibold truncate">{{ $title ?? '' }}</div>
                 <div class="hidden md:block text-xs text-muted">{{ fdate(now(), 'l, d F Y', true) }}</div>

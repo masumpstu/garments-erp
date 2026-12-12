@@ -91,7 +91,7 @@
                 <tbody>@forelse($tna as $t)
                     @php $st = $MS::tnaState($t); $color = ['done' => 'bg-green-500', 'done_late' => 'bg-amber-500', 'delayed' => 'bg-red-500', 'due_soon' => 'bg-amber-400', 'pending' => 'bg-sky-400'][$st]; @endphp
                     <tr>
-                        <td class="font-medium">{{ $t->task }}</td><td>{{ $t->responsible }}</td><td class="whitespace-nowrap">{{ fdate($t->planned_date) }}</td>
+                        <td class="font-medium">{{ $t->task }}</td><td>{{ __($t->responsible ?? "") }}</td><td class="whitespace-nowrap">{{ fdate($t->planned_date) }}</td>
                         <td>@if(can('merchandising.edit'))<form method="post" action="{{ route('tna-tasks.update', $t) }}" class="flex gap-1">@csrf @method('put')<input type="date" name="actual_date" value="{{ $t->actual_date?->toDateString() }}" class="input py-1 w-36" onchange="this.form.submit()"></form>@else{{ fdate($t->actual_date) }}@endif</td>
                         <td><div class="relative h-4 bg-subtle rounded">
                             <div class="absolute top-0 h-4 rounded {{ $color }}" style="left: {{ $pos($t->planned_start ?? $t->planned_date) }}%; width: {{ max(1, $pos($t->planned_date) - $pos($t->planned_start ?? $t->planned_date) + 100 / $span) }}%"></div>
