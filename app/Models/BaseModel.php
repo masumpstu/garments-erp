@@ -14,6 +14,17 @@ abstract class BaseModel extends Model
     /** Columns used by BelongsToCompany for factory/unit restriction. */
     public array $scopeColumns = [];
 
+    /** Store "date" casts as plain Y-m-d so date comparisons work the same on MySQL and SQLite. */
+    public function setAttribute($key, $value)
+    {
+        parent::setAttribute($key, $value);
+        if ($value !== null && ($this->casts[$key] ?? null) === 'date' && is_string($this->attributes[$key] ?? null)) {
+            $this->attributes[$key] = substr($this->attributes[$key], 0, 10);
+        }
+
+        return $this;
+    }
+
     /** Display name in dropdowns. */
     public function getLabelAttribute(): string
     {

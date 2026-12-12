@@ -256,9 +256,9 @@ class CrudController extends Controller
     public static function badgeClass(string $v): string
     {
         return match ($v) {
-            'approved', 'selected', 'joined', 'active', 'paid', 'realized', 'shipped', 'pass', 'locked', 'done', 'closed', 'posted', 'received', 'settled' => 'badge-green',
-            'rejected', 'cancelled', 'delayed', 'fail', 'terminated' => 'badge-red',
-            'pending', 'in_progress', 'review', 'resubmit', 'shortlisted', 'interviewed', 'running', 'processing', 'open', 'draft', 'booked', 'sent', 'partial' => 'badge-amber',
+            'present', 'approved', 'selected', 'joined', 'active', 'paid', 'realized', 'shipped', 'pass', 'locked', 'done', 'closed', 'posted', 'received', 'settled' => 'badge-green',
+            'absent', 'rejected', 'cancelled', 'delayed', 'fail', 'terminated' => 'badge-red',
+            'late', 'half_day', 'pending', 'in_progress', 'review', 'resubmit', 'shortlisted', 'interviewed', 'running', 'processing', 'open', 'draft', 'booked', 'sent', 'partial' => 'badge-amber',
             default => 'badge-gray',
         };
     }

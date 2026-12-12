@@ -118,4 +118,7 @@ body.page-leave main { opacity: .35; transition: opacity .18s ease; }
     body { background: #fff; }
     .card { box-shadow: none; border-color: #ddd; }
     main { padding: 0 !important; }
+    .tbl-print th, .tbl-print td { padding: 3px 5px; border: 1px solid #999; font-size: 11px; }
+    .table-wrap { overflow: visible !important; }
+    @page { margin: 10mm; }
 }
