@@ -1,0 +1,121 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../views';
+@source '../../app/Support';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme inline {
+    --color-primary: var(--c-primary);
+    --color-primary-soft: color-mix(in oklab, var(--c-primary) 12%, transparent);
+    --color-primary-dark: color-mix(in oklab, var(--c-primary) 80%, black);
+    --color-accent: var(--c-accent);
+    --color-accent-soft: color-mix(in oklab, var(--c-accent) 14%, transparent);
+    --color-page: var(--c-bg);
+    --color-surface: var(--c-surface);
+    --color-ink: var(--c-text);
+    --color-muted: color-mix(in oklab, var(--c-text) 60%, var(--c-surface));
+    --color-line: color-mix(in oklab, var(--c-text) 11%, var(--c-surface));
+    --color-subtle: color-mix(in oklab, var(--c-text) 4%, var(--c-surface));
+    --font-body: var(--f-body), 'Tiro Bangla', serif;
+    --font-heading: var(--f-heading), 'Hind Siliguri', sans-serif;
+    --radius-card: var(--radius, 12px);
+}
+
+:root {
+    --c-primary: #0f766e;
+    --c-accent: #b45309;
+    --c-bg: #faf7f0;
+    --c-surface: #ffffff;
+    --c-text: #1f2937;
+    --scale: 1;
+    --fs-mobile: 15px;
+    --fs-desktop: 16px;
+    --lh: 1.75;
+    --lh-h: 1.4;
+}
+
+.dark {
+    --c-bg: #15171b;
+    --c-surface: #1e2126;
+    --c-text: #e7e5df;
+    color-scheme: dark;
+}
+
+html {
+    font-size: calc(var(--fs-mobile) * var(--scale));
+}
+@media (min-width: 768px) {
+    html { font-size: calc(var(--fs-desktop) * var(--scale)); }
+}
+
+body {
+    font-family: var(--font-body);
+    line-height: var(--lh);
+    background: var(--c-bg);
+    color: var(--c-text);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, .font-heading, th, .btn, label, nav {
+    font-family: var(--font-heading);
+    line-height: var(--lh-h);
+}
+
+/* ---------- components ---------- */
+@utility card { @apply bg-surface border border-line rounded-[var(--radius-card)]; box-shadow: 0 1px 2px rgb(0 0 0 / .03), 0 6px 18px -8px rgb(0 0 0 / .08); }
+@utility card-pad { @apply p-4 md:p-5; }
+@utility btn { @apply inline-flex items-center justify-center gap-1.5 rounded-lg px-3.5 py-2 text-sm font-medium transition whitespace-nowrap cursor-pointer select-none disabled:opacity-50; }
+
+@layer components {
+    .btn-primary { @apply btn bg-primary text-white hover:bg-primary-dark shadow-sm; }
+    .btn-accent { @apply btn bg-accent text-white hover:opacity-90; }
+    .btn-light { @apply btn bg-surface border border-line text-ink hover:bg-subtle; }
+    .btn-danger { @apply btn bg-red-600 text-white hover:bg-red-700; }
+    .btn-sm { @apply px-2.5 py-1 text-xs rounded-md; }
+    .input { @apply w-full rounded-lg border border-line bg-surface px-3 py-2 text-sm text-ink outline-none transition focus:border-primary focus:ring-2 focus:ring-primary-soft; }
+    .label { @apply block text-sm font-medium mb-1 text-ink; }
+    .badge { @apply inline-flex items-center rounded-full px-2 py-0.5 text-xs font-medium; }
+    .table-wrap { @apply overflow-x-auto; }
+    .tbl { @apply w-full text-sm; }
+    .tbl th { @apply text-left font-semibold text-muted px-3 py-2.5 border-b border-line bg-subtle whitespace-nowrap; }
+    .tbl td { @apply px-3 py-2 border-b border-line align-middle; }
+    .tbl tr:hover td { @apply bg-subtle; }
+    .nav-link { @apply flex items-center gap-2.5 rounded-lg px-3 py-1.5 text-sm text-ink/80 hover:bg-primary-soft hover:text-primary transition; }
+    .nav-link.active { @apply bg-primary-soft text-primary font-semibold; }
+    .stat { @apply card card-pad flex flex-col gap-1; }
+}
+
+.badge-green { background: #dcfce7; color: #166534; }
+.badge-red { background: #fee2e2; color: #991b1b; }
+.badge-amber { background: #fef3c7; color: #92400e; }
+.badge-blue { background: #dbeafe; color: #1e40af; }
+.badge-gray { background: #f1f5f9; color: #334155; }
+.dark .badge-green { background: #14532d; color: #bbf7d0; }
+.dark .badge-red { background: #7f1d1d; color: #fecaca; }
+.dark .badge-amber { background: #78350f; color: #fde68a; }
+.dark .badge-blue { background: #1e3a8a; color: #bfdbfe; }
+.dark .badge-gray { background: #334155; color: #e2e8f0; }
+
+/* ---------- skeleton & transitions ---------- */
+.skeleton { position: relative; overflow: hidden; background: color-mix(in oklab, var(--c-text) 7%, var(--c-surface)); border-radius: 8px; }
+.skeleton::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--c-surface) 70%, transparent), transparent); animation: shimmer 1.3s infinite; }
+@keyframes shimmer { 100% { transform: translateX(100%); } }
+
+.page-enter { animation: pageIn .28s ease-out both; }
+@keyframes pageIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+body.page-leave main { opacity: .35; transition: opacity .18s ease; }
+
+[x-cloak] { display: none !important; }
+
+/* thin scrollbar */
+.thin-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.thin-scroll::-webkit-scrollbar-thumb { background: color-mix(in oklab, var(--c-text) 18%, transparent); border-radius: 6px; }
+
+@media print {
+    .no-print { display: none !important; }
+    body { background: #fff; }
+    .card { box-shadow: none; border-color: #ddd; }
+    main { padding: 0 !important; }
+}
