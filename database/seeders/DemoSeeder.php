@@ -43,6 +43,7 @@ class DemoSeeder extends Seeder
             foreach ([
                 \Database\Seeders\Demo\MerchandisingSeeder::class,
                 \Database\Seeders\Demo\ProcurementSeeder::class,
+                \Database\Seeders\Demo\ProductionSeeder::class,
                 \Database\Seeders\Demo\AttendanceSeeder::class,
                 \Database\Seeders\Demo\PayrollSeeder::class,
             ] as $class) {

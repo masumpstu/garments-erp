@@ -27,7 +27,7 @@ class ProcurementSeeder
     {
         $this->cid = $cid;
         $sup = Supplier::withoutGlobalScopes()->where('company_id', $cid)->get()->keyBy('type');
-        $orders = Order::withoutGlobalScopes()->where('company_id', $cid)->with('bomItems')->orderBy('id')->get();
+        $orders = Order::withoutGlobalScopes()->where('company_id', $cid)->with('bomItems')->orderBy('shipment_date')->get(); // nearest shipment is furthest along
         foreach ($orders as $k => $order) {
             $d = today()->subDays(40 - $k * 8);
             $lines = $order->bomItems->filter(fn ($b) => $b->item_id)->values();
