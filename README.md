@@ -54,7 +54,7 @@
 ## cPanel-এ ইনস্টল (Terminal ছাড়া)
 
 ### ১. ফাইল আপলোড
-1. GitHub-এর **Releases** অংশ থেকে `garments-erp.zip` নামান। (রিপোজিটরির **Code → Download ZIP**-ও চলবে, কারণ `vendor/` ও `public/build` রিপোজিটরিতেই আছে; তখন zip-এর ভেতরে `garments-erp-main` নামে একটি ফোল্ডার থাকবে।)
+1. তৈরি করা `garments-erp.zip` ফাইলটি নিন, অথবা GitHub রিপোজিটরির **Code → Download ZIP** থেকে নামান। `vendor/` ও `public/build` রিপোজিটরিতেই আছে, তাই দুটোই সরাসরি চলবে। GitHub-এর zip-এর ভেতরে `garments-erp-main` নামে একটি ফোল্ডার থাকে, তার ভেতরের সব ফাইল ব্যবহার করুন।
 2. cPanel → **File Manager** খুলুন। একটি ফোল্ডার বানিয়ে (যেমন `/home/USER/garments-erp`) তার ভেতরে zip আপলোড করে **Extract** করুন। zip-টি প্রায় ৫৫ MB।
 
 ### ২. ডোমেইন সেট করা
