@@ -49,7 +49,7 @@ class Pdf
 
         return response($content, 200, [
             'Content-Type' => 'application/pdf',
-            'Content-Disposition' => ($download ? 'attachment' : 'inline').'; filename="'.$filename.'.pdf"',
+            'Content-Disposition' => ($download ? 'attachment' : 'inline').'; filename="'.\Illuminate\Support\Str::finish($filename, '.pdf').'"',
         ]);
     }
 

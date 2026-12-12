@@ -117,6 +117,9 @@ class AttendanceService
                 }
                 $onLeave = ($leaves[$e->id] ?? collect())->first(fn ($l) => $l->from_date->lte($day) && $l->to_date->gte($day));
 
+                if (! $in && ! $onLeave && $day->isToday() && ! $isHoliday && ! $isWeekend) {
+                    continue; // today's absence is decided once the day is over
+                }
                 $r = $this->evaluate($shift, $day, $in, $out, $isHoliday, $isWeekend, (bool) $onLeave, $weekendAsOt, $minOt, $nightAfter);
 
                 // OT red flags (time is kept as worked, only flagged)
@@ -146,6 +149,9 @@ class AttendanceService
             }
         }
 
+        if ($to->isToday()) {
+            AttendanceDay::withoutGlobalScopes()->whereIn('employee_id', $ids)->whereDate('date', $to)->where('status', 'absent')->where('manual', false)->delete();
+        }
         foreach (array_chunk($rows, 500) as $chunk) {
             AttendanceDay::upsert($chunk, ['employee_id', 'date'], [
                 'shift_id', 'in_time', 'out_time', 'status', 'late_minutes', 'early_minutes', 'worked_minutes',

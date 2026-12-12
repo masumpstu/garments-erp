@@ -1,17 +1,18 @@
 <x-app-layout :title="$title">
     <x-page-header :title="$title" icon="printer" :subtitle="$sub">
         <a href="{{ request()->fullUrlWithQuery(['export' => 'xlsx']) }}" class="btn-light"><x-icon name="download" class="w-4 h-4"/>Excel</a>
+        @if($pdf ?? false)<a target="_blank" href="{{ request()->fullUrlWithQuery(['export' => 'pdf']) }}" class="btn-light"><x-icon name="file" class="w-4 h-4"/>PDF</a>@endif
         <button onclick="window.print()" class="btn-primary"><x-icon name="printer" class="w-4 h-4"/>{{ __('Print') }}</button>
     </x-page-header>
     <div class="card">
-        <form class="p-3 flex flex-wrap gap-2 border-b border-line no-print">
+        @if($period !== 'none')<form class="p-3 flex flex-wrap gap-2 border-b border-line no-print">
             @if($period === 'date')<input type="date" name="date" value="{{ $date->toDateString() }}" class="input w-auto">@endif
             @if($period === 'range')<input type="date" name="from" value="{{ $from->toDateString() }}" class="input w-auto"><input type="date" name="to" value="{{ $to->toDateString() }}" class="input w-auto">@endif
             @if($period === 'month')<input type="month" name="month" value="{{ $month->format('Y-m') }}" class="input w-auto">@endif
-            @if($type !== 'line' && $type !== 'gate')@include('hr.partials.emp-filters')@endif
+            @if($period !== 'none' && $type !== 'line' && $type !== 'gate')@include('hr.partials.emp-filters')@endif
             @if($type === 'ot')<label class="inline-flex items-center gap-1 text-sm"><input type="checkbox" name="flagged" value="1" @checked(request('flagged'))> {{ __('OT red flags only') }}</label>@endif
             <button class="btn-light">{{ __('Show') }}</button>
-        </form>
+        </form>@endif
         <div class="p-3">
             <x-print-head :title="$title" :sub="$sub"/>
             <div class="table-wrap"><table class="tbl tbl-print">

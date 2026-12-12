@@ -71,7 +71,7 @@ class SettlementService
         // salary of the last month's worked days when that month is not paid by payroll
         $monthStart = $lwd->copy()->startOfMonth();
         $paid = PayrollItem::whereHas('run', fn ($q) => $q->where('month', $monthStart->toDateString())->whereIn('status', ['approved', 'locked']))->where('employee_id', $e->id)->exists();
-        $unpaidDays = $paid ? 0 : $monthStart->diffInDays($lwd) + 1;
+        $unpaidDays = $paid ? 0 : (int) round($monthStart->diffInDays($lwd)) + 1;
         $unpaidSalary = round($unpaidDays * $gross / $lwd->daysInMonth, 2);
 
         $loan = (float) Loan::withoutGlobalScopes()->where('employee_id', $e->id)->where('status', 'running')->get()->sum(fn ($l) => $l->balance());
