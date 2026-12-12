@@ -42,6 +42,7 @@ class DemoSeeder extends Seeder
             $this->employees($org);
             foreach ([
                 \Database\Seeders\Demo\MerchandisingSeeder::class,
+                \Database\Seeders\Demo\ProcurementSeeder::class,
                 \Database\Seeders\Demo\AttendanceSeeder::class,
                 \Database\Seeders\Demo\PayrollSeeder::class,
             ] as $class) {

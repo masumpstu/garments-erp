@@ -43,11 +43,11 @@ class MerchandisingSeeder
         // store items and suppliers
         $items = [];
         foreach ([
-            ['fabric', 'Single jersey 160 GSM cotton', 'FB-SJ160', 'kg', 500], ['fabric', 'CVC pique 220 GSM', 'FB-PQ220', 'kg', 400],
-            ['fabric', 'Fleece 280 GSM', 'FB-FL280', 'kg', 300], ['fabric', 'Rib 1x1', 'FB-RIB', 'kg', 100],
-            ['trims', 'Sewing thread 40/2', 'TR-THR', 'cone', 200], ['trims', 'Main label', 'TR-MLB', 'pcs', 5000], ['trims', 'Care label', 'TR-CLB', 'pcs', 5000],
-            ['trims', 'Hang tag', 'TR-HTG', 'pcs', 5000], ['trims', 'Poly bag', 'TR-PLB', 'pcs', 5000], ['trims', 'Button 18L', 'TR-BTN', 'gross', 50],
-            ['trims', 'Carton 5 ply', 'TR-CTN', 'pcs', 300], ['trims', 'Zipper 20 cm', 'TR-ZIP', 'pcs', 1000],
+            ['fabric', 'Single jersey 160 GSM cotton', 'FB-SJ160', 'kg', 300], ['fabric', 'CVC pique 220 GSM', 'FB-PQ220', 'kg', 200],
+            ['fabric', 'Fleece 280 GSM', 'FB-FL280', 'kg', 0], ['fabric', 'Rib 1x1', 'FB-RIB', 'kg', 30],
+            ['trims', 'Sewing thread 40/2', 'TR-THR', 'cone', 100], ['trims', 'Main label', 'TR-MLB', 'pcs', 1000], ['trims', 'Care label', 'TR-CLB', 'pcs', 1000],
+            ['trims', 'Hang tag', 'TR-HTG', 'pcs', 1000], ['trims', 'Poly bag', 'TR-PLB', 'pcs', 1000], ['trims', 'Button 18L', 'TR-BTN', 'gross', 20],
+            ['trims', 'Carton 5 ply', 'TR-CTN', 'pcs', 50], ['trims', 'Zipper 20 cm', 'TR-ZIP', 'pcs', 0],
             ['general', 'Machine oil', 'GN-OIL', 'ltr', 20], ['general', 'Needle DBx1', 'GN-NDL', 'pcs', 500],
         ] as [$cat, $name, $code, $uom, $re]) {
             $items[$name] = $this->make(Item::class, ['category' => $cat, 'name' => $name, 'code' => $code, 'uom' => $uom, 'reorder_level' => $re]);
