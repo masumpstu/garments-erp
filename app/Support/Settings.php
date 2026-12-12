@@ -99,6 +99,8 @@ class Settings
             'usd_rate' => '122',
             'eur_rate' => '132',
             'doc_expiry_alert_days' => '30',
+            'fire_drill_interval_days' => '90',
+            'alert_sms_to' => '',
             // sms
             'sms_enabled' => '0',
             'sms_api_url' => '',

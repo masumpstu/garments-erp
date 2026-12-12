@@ -23,6 +23,9 @@ if (! function_exists('company_id')) {
     function company_id(): ?int
     {
         static $cache = [];
+        if (app()->bound('erp.company_id')) { // set by console commands that loop over companies
+            return (int) app('erp.company_id');
+        }
         $u = auth()->user();
         if ($u && $u->company_id) {
             return (int) $u->company_id;

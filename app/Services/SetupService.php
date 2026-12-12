@@ -21,8 +21,9 @@ class SetupService
     {
         foreach (config('erp.roles') as $slug => [$name, $patterns]) {
             $role = Role::firstOrCreate(['slug' => $slug], ['name' => $name, 'is_system' => true]);
+            // everyone with a login who is also on the payroll can see their own payslips and attendance
             if (! \DB::table('role_permissions')->where('role_id', $role->id)->exists()) {
-                \DB::table('role_permissions')->insert(array_map(fn ($p) => ['role_id' => $role->id, 'permission' => $p], Role::expand($patterns)));
+                \DB::table('role_permissions')->insert(array_map(fn ($p) => ['role_id' => $role->id, 'permission' => $p], Role::expand(array_unique(array_merge($patterns, ['self_service.view'])))));
             }
         }
     }

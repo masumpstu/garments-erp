@@ -76,6 +76,8 @@ class SettingsController extends Controller
                 'usd_rate' => ['Exchange rate (Taka per US dollar) for accounts', 'number'],
                 'eur_rate' => ['Exchange rate (Taka per euro)', 'number'],
                 'doc_expiry_alert_days' => ['Warn about compliance documents expiring within (days)', 'number'],
+                'fire_drill_interval_days' => ['Warn when no fire drill for (days)', 'number'],
+                'alert_sms_to' => ['Send the 8 AM alert summary by SMS to (phone numbers, comma separated)', 'text'],
             ]],
             'sms' => ['SMS gateway', [
                 'sms_enabled' => ['Send SMS', 'select', $yn],

@@ -75,6 +75,22 @@
                     </select>
                 </form>
             @endif
+            @php $__alerts = \App\Services\AlertService::forUser(); @endphp
+            <div class="relative" x-data="{ o:false }" @click.outside="o=false">
+                <button class="btn-light btn-sm relative" @click="o=!o" title="{{ __('Alerts') }}"><x-icon name="bell" class="w-4 h-4"/>
+                    @if($__alerts->isNotEmpty())<span class="absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full text-[10px] leading-4 text-white {{ $__alerts->contains('level', 'danger') ? 'bg-red-600' : 'bg-amber-500' }}">{{ bn_digits($__alerts->count()) }}</span>@endif
+                </button>
+                <div x-show="o" x-cloak x-transition class="absolute right-0 mt-2 w-80 max-w-[90vw] card p-1.5 text-sm max-h-[70vh] overflow-y-auto thin-scroll">
+                    @forelse($__alerts as $al)
+                        <a href="{{ $al['url'] }}" class="flex gap-2 rounded-lg px-2 py-2 hover:bg-subtle">
+                            <span class="mt-1.5 h-2 w-2 shrink-0 rounded-full {{ ['danger' => 'bg-red-600', 'warning' => 'bg-amber-500', 'info' => 'bg-sky-500'][$al['level']] }}"></span>
+                            <span class="min-w-0"><span class="block font-medium">{{ $al['title'] }} <span class="text-muted">({{ n($al['count']) }})</span></span>@if($al['detail'])<span class="block text-xs text-muted truncate">{{ $al['detail'] }}</span>@endif</span>
+                        </a>
+                    @empty
+                        <div class="px-3 py-4 text-center text-muted">{{ __('Nothing needs attention right now.') }}</div>
+                    @endforelse
+                </div>
+            </div>
             <div class="relative" x-data="{ o:false }" @click.outside="o=false">
                 <button class="flex items-center gap-2 rounded-lg px-2 py-1 hover:bg-subtle" @click="o=!o">
                     <span class="h-8 w-8 rounded-full bg-primary-soft text-primary grid place-items-center font-semibold">{{ mb_substr(auth()->user()->name, 0, 1) }}</span>
