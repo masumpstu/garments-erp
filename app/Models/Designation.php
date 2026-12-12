@@ -17,4 +17,9 @@ class Designation extends BaseModel
     {
         return $this->belongsTo(WageGrade::class);
     }
+
+    public function employees()
+    {
+        return $this->hasMany(Employee::class);
+    }
 }

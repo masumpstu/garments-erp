@@ -17,4 +17,9 @@ class Loan extends BaseModel
     {
         return $this->hasMany(LoanRepayment::class);
     }
+
+    public function balance(): float
+    {
+        return max(0, round((float) $this->amount - (float) $this->paid_amount, 2));
+    }
 }

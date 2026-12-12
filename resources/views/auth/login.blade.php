@@ -14,7 +14,7 @@
         <div class="w-full max-w-sm">
             <div class="flex items-center gap-3 mb-8">
                 @if(setting('logo'))<img src="{{ asset('storage/'.setting('logo')) }}" class="h-12 w-auto" alt="">@else<div class="h-12 w-12 rounded-xl bg-primary text-white grid place-items-center"><x-icon name="factory"/></div>@endif
-                <div><div class="font-heading text-xl font-semibold">{{ localized_name(setting('app_name'), setting('app_name_bn')) }}</div><div class="text-sm text-muted">{{ __('Garments ERP + HR + Payroll') }}</div></div>
+                <div><div class="font-heading text-xl font-semibold">{{ app()->getLocale() === 'bn' ? setting('app_name_bn') : setting('app_name') }}</div><div class="text-sm text-muted">{{ __('Garments ERP + HR + Payroll') }}</div></div>
             </div>
             @if(session('ok'))<div class="mb-4 rounded-lg bg-green-50 text-green-800 px-3 py-2 text-sm dark:bg-green-950 dark:text-green-200">{{ session('ok') }}</div>@endif
             <form method="post" action="{{ route('login') }}" class="card p-6 space-y-4">@csrf

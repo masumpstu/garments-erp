@@ -288,3 +288,30 @@ if (! function_exists('password_rule')) {
         return $rule;
     }
 }
+
+if (! function_exists('barcode_svg')) {
+    /** Code128 barcode as inline SVG (for ID cards, bundle cards). */
+    function barcode_svg(string $code, int $height = 34, float $width = 1.4): string
+    {
+        $g = new \Picqer\Barcode\BarcodeGeneratorSVG();
+
+        return $g->getBarcode($code, $g::TYPE_CODE_128, $width, $height);
+    }
+}
+
+if (! function_exists('qr_svg')) {
+    function qr_svg(string $text): string
+    {
+        $opt = new \chillerlan\QRCode\QROptions(['outputInterface' => \chillerlan\QRCode\Output\QRMarkupSVG::class, 'outputBase64' => false, 'addQuietzone' => false, 'svgAddXmlHeader' => false]);
+
+        return (new \chillerlan\QRCode\QRCode($opt))->render($text);
+    }
+}
+
+if (! function_exists('bnf')) {
+    /** Always Bangla digits (printed Bangla letters, payslips). */
+    function bnf($value): string
+    {
+        return bn_digits($value, true);
+    }
+}
