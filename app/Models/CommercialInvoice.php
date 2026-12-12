@@ -12,6 +12,17 @@ class CommercialInvoice extends BaseModel
         'date' => 'date',
     ];
 
+    protected static function booted(): void
+    {
+        static::saving(function ($m) {
+            if ((float) $m->quantity > 0 && (float) $m->unit_price > 0) {
+                $m->amount = round($m->quantity * $m->unit_price, 2);
+            }
+        });
+        static::saved(fn ($m) => \App\Services\AccountingService::postInvoice($m));
+        static::deleted(fn ($m) => \App\Services\AccountingService::unpost($m->company_id, 'invoice', $m->id));
+    }
+
     public function buyer()
     {
         return $this->belongsTo(Buyer::class);

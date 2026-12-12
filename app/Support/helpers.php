@@ -59,6 +59,9 @@ if (! function_exists('company')) {
 if (! function_exists('use_bn_digits')) {
     function use_bn_digits(): bool
     {
+        if (config('erp.force_en_digits')) {
+            return false;
+        }
         $pref = session('numerals') ?? auth()->user()?->numerals ?? setting('numerals_default', 'bn');
 
         return $pref === 'bn' && app()->getLocale() === 'bn' || $pref === 'bn-always';
@@ -246,12 +249,15 @@ if (! function_exists('can')) {
 }
 
 if (! function_exists('amount_in_words')) {
-    /** Taka amount in English words (used on payslips / invoices). */
-    function amount_in_words(float $n): string
+    /** Amount in English words. Taka uses lakh/crore; a foreign currency (USD, EUR, GBP) uses thousand/million. */
+    function amount_in_words(float $n, string $currency = 'BDT'): string
     {
         $ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen', 'Seventeen', 'Eighteen', 'Nineteen'];
         $tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
-        $f = function ($x) use (&$f, $ones, $tens) {
+        $cur = strtoupper($currency);
+        $intl = $cur !== 'BDT';
+        [$major, $minor] = match ($cur) { 'USD' => ['US Dollars', 'Cents'], 'EUR' => ['Euro', 'Cents'], 'GBP' => ['Pounds Sterling', 'Pence'], default => ['Taka', 'Paisa'] };
+        $f = function ($x) use (&$f, $ones, $tens, $intl) {
             if ($x < 20) {
                 return $ones[$x];
             }
@@ -261,7 +267,10 @@ if (! function_exists('amount_in_words')) {
             if ($x < 1000) {
                 return trim($ones[intdiv($x, 100)].' Hundred '.$f($x % 100));
             }
-            if ($x < 100000) {
+            if ($intl && $x >= 1000000) {
+                return trim($f(intdiv($x, 1000000)).' Million '.$f($x % 1000000));
+            }
+            if ($x < 100000 || $intl) {
                 return trim($f(intdiv($x, 1000)).' Thousand '.$f($x % 1000));
             }
             if ($x < 10000000) {
@@ -273,7 +282,7 @@ if (! function_exists('amount_in_words')) {
         $int = (int) floor($n);
         $p = (int) round(($n - $int) * 100);
 
-        return ($int ? $f($int) : 'Zero').' Taka'.($p ? ' and '.$f($p).' Paisa' : '').' Only';
+        return ($intl ? $major.' ' : '').($int ? $f($int) : 'Zero').($intl ? '' : ' '.$major).($p ? ' and '.$f($p).' '.$minor : '').' Only';
     }
 }
 

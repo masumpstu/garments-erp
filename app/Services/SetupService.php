@@ -89,7 +89,7 @@ class SetupService
             ['code' => '2300', 'name' => 'Tax & Stamp Payable', 'type' => 'liability', 'system_key' => 'tax_payable'],
             ['code' => '3000', 'name' => 'Owners Equity', 'type' => 'equity'],
             ['code' => '4000', 'name' => 'Export Sales', 'type' => 'income', 'system_key' => 'sales'],
-            ['code' => '4100', 'name' => 'Other Income', 'type' => 'income'],
+            ['code' => '4100', 'name' => 'Other Income', 'type' => 'income', 'system_key' => 'other_income'],
             ['code' => '5000', 'name' => 'Material Cost', 'type' => 'expense', 'system_key' => 'material_cost'],
             ['code' => '5100', 'name' => 'Salary & Wages', 'type' => 'expense', 'system_key' => 'salary_expense'],
             ['code' => '5110', 'name' => 'Overtime', 'type' => 'expense', 'system_key' => 'ot_expense'],

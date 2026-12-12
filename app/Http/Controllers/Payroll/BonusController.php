@@ -87,6 +87,7 @@ class BonusController extends Controller
     {
         abort_unless($bonus->status === 'draft', 422);
         $bonus->update(['status' => 'approved']);
+        \App\Services\AccountingService::postBonus($bonus);
 
         return back()->with('ok', label('approved'));
     }

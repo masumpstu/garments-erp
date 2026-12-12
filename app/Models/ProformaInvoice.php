@@ -12,6 +12,15 @@ class ProformaInvoice extends BaseModel
         'date' => 'date',
     ];
 
+    protected static function booted(): void
+    {
+        static::saving(function ($m) {
+            if ((float) $m->quantity > 0 && (float) $m->unit_price > 0) {
+                $m->amount = round($m->quantity * $m->unit_price, 2);
+            }
+        });
+    }
+
     public function buyer()
     {
         return $this->belongsTo(Buyer::class);

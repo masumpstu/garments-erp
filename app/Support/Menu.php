@@ -95,6 +95,7 @@ class Menu
                 ['Defect Types', ...$r('defect-types'), 'alert', 'qc.view'],
             ]],
             ['label' => 'Commercial', 'icon' => 'ship', 'items' => [
+                ['LC & Shipment Status', 'commercial.index', [], 'grid', 'commercial.view'],
                 ['Export LC', ...$r('export-lcs'), 'file', 'commercial.view'],
                 ['Proforma Invoice', ...$r('proforma-invoices'), 'file', 'commercial.view'],
                 ['Commercial Invoice', ...$r('commercial-invoices'), 'file', 'commercial.view'],

@@ -128,8 +128,10 @@ class PayrollController extends Controller
             $data += ['locked_by' => $user->id, 'locked_at' => now()];
         }
         $payroll->update($data);
-        if ($to === 'approved' && class_exists(\App\Services\AccountingService::class)) {
+        if ($to === 'approved') {
             \App\Services\AccountingService::postPayroll($payroll);
+        } elseif ($to === 'draft') {
+            \App\Services\AccountingService::unpost($payroll->company_id, 'payroll', $payroll->id);
         }
         if ($to === 'locked') {
             PayrollService::postLoans($payroll);

@@ -56,6 +56,7 @@ class InventoryService
             if ($grn->purchase_order_id) {
                 static::refreshPoStatus(PurchaseOrder::find($grn->purchase_order_id));
             }
+            AccountingService::postGrn($grn->fresh());
         });
     }
 
@@ -92,6 +93,7 @@ class InventoryService
                     ],
                 };
             }
+            AccountingService::postIssue($doc);
         });
     }
 

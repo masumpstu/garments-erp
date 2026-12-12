@@ -46,6 +46,7 @@ class DemoSeeder extends Seeder
                 \Database\Seeders\Demo\ProductionSeeder::class,
                 \Database\Seeders\Demo\AttendanceSeeder::class,
                 \Database\Seeders\Demo\PayrollSeeder::class,
+                \Database\Seeders\Demo\CommercialSeeder::class,
             ] as $class) {
                 if (class_exists($class)) {
                     (new $class)->runFor($this->cid);

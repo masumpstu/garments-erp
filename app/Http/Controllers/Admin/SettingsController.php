@@ -70,6 +70,13 @@ class SettingsController extends Controller
                 'notice_days_termination' => ['Notice period — termination (days)', 'number'],
                 'el_encash_basis' => ['EL encashment basis', 'select', ['gross' => __('Gross'), 'basic' => __('Basic')]],
             ]],
+            'operations' => ['Production, commercial & accounts', [
+                'line_target_efficiency' => ['Target efficiency for line plans (%)', 'number'],
+                'tna_alert_days' => ['Warn about TNA tasks due within (days)', 'number'],
+                'usd_rate' => ['Exchange rate (Taka per US dollar) for accounts', 'number'],
+                'eur_rate' => ['Exchange rate (Taka per euro)', 'number'],
+                'doc_expiry_alert_days' => ['Warn about compliance documents expiring within (days)', 'number'],
+            ]],
             'sms' => ['SMS gateway', [
                 'sms_enabled' => ['Send SMS', 'select', $yn],
                 'sms_api_url' => ['Gateway URL (use {to}, {message}, {api_key}, {sender})', 'text'],

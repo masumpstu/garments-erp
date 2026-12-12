@@ -93,6 +93,12 @@ class Settings
             'notice_days_resignation' => '60',
             'notice_days_termination' => '120',
             'el_encash_basis' => 'gross',
+            // production, commercial, accounts
+            'line_target_efficiency' => '65',
+            'tna_alert_days' => '3',
+            'usd_rate' => '122',
+            'eur_rate' => '132',
+            'doc_expiry_alert_days' => '30',
             // sms
             'sms_enabled' => '0',
             'sms_api_url' => '',
