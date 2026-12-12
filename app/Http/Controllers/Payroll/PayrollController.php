@@ -55,7 +55,7 @@ class PayrollController extends Controller
     public function show(Request $r, PayrollRun $payroll)
     {
         $q = $this->items($payroll, $r);
-        $totals = (clone $q)->selectRaw('count(*) c, sum(gross_earning) g, sum(ot_amount) ot, sum(ot_hours) oth, sum(total_deduction) d, sum(net_pay) n, sum(topup) t, sum(attendance_bonus) ab')->first();
+        $totals = (clone $q)->reorder()->selectRaw('count(*) c, sum(gross_earning) g, sum(ot_amount) ot, sum(ot_hours) oth, sum(total_deduction) d, sum(net_pay) n, sum(topup) t, sum(attendance_bonus) ab')->first();
         $warnings = [
             'missing' => (clone $q)->get(['breakdown'])->filter(fn ($i) => ($i->breakdown['missing_days'] ?? 0) > 0)->count(),
             'ot_flags' => (clone $q)->get(['breakdown'])->sum(fn ($i) => $i->breakdown['ot_flag_days'] ?? 0),

@@ -20,16 +20,18 @@ class OrderController extends Controller
 
     public function index(Request $r)
     {
-        $q = Order::with('style', 'buyer')->withCount(['tnaTasks as delayed_count' => fn ($t) => $t->whereNull('actual_date')->where('planned_date', '<', today()->toDateString())])
+        $q = Order::query()
             ->when($r->filled('buyer_id'), fn ($q) => $q->where('buyer_id', $r->buyer_id))
             ->when($r->filled('status'), fn ($q) => $q->where('status', $r->status), fn ($q) => $r->has('status') ? $q : $q->whereNotIn('status', ['closed', 'cancelled']))
             ->when($r->filled('q'), fn ($q) => $q->where(fn ($w) => $w->where('po_no', 'like', '%'.$r->q.'%')->orWhereHas('style', fn ($s) => $s->where('style_no', 'like', '%'.$r->q.'%'))))
             ->orderBy('shipment_date');
+        // totals come from the plain filtered query: MySQL refuses aggregates next to the withCount sub-select
+        $sum = (clone $q)->reorder()->selectRaw('count(*) c, sum(quantity) q, sum(quantity * fob) v')->first();
+        $q->with('style', 'buyer')->withCount(['tnaTasks as delayed_count' => fn ($t) => $t->whereNull('actual_date')->where('planned_date', '<', today()->toDateString())]);
         if ($r->input('export') === 'xlsx') {
             return Excel::download('orders.xlsx', ['PO', 'Style', 'Buyer', 'Order date', 'Qty', 'FOB', 'Currency', 'Value', 'Shipment date', 'Status'],
                 $q->get()->map(fn ($o) => [$o->po_no, $o->style?->style_no, $o->buyer?->name, $o->order_date->toDateString(), $o->quantity, $o->fob, $o->currency, round($o->quantity * $o->fob, 2), $o->shipment_date->toDateString(), $o->status])->all());
         }
-        $sum = (clone $q)->reorder()->selectRaw('count(*) c, sum(quantity) q, sum(quantity * fob) v')->first();
 
         return view('merchandising.orders.index', ['orders' => $q->paginate(30)->withQueryString(), 'sum' => $sum]);
     }
